@@ -1,0 +1,20 @@
+{
+  "name": "whale-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Whale documentation and website",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "npm run prepare-docs && astro build",
+    "prepare-docs": "node scripts/prepare-docs.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14"
+  }
+}

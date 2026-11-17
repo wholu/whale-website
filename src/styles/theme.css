@@ -1,0 +1,6 @@
+/* Whale site chrome: only the tokens Starlight does not already own. The
+   landing page and footer carry their own scoped styles. */
+
+:root {
+  --sl-color-hac: 210 90% 55%;
+}

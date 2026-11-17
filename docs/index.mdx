@@ -1,0 +1,127 @@
+---
+title: Whale
+description: Whale is a C++23 game engine with a real deferred renderer, full simulation stack and a headless test lane. Read the documentation.
+template: splash
+hero:
+  title: Whale
+  tagline: A C++23 game engine built for people who ship.
+---
+
+import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## What Whale is
+
+Whale is a game engine written in modern C++ with one organising rule: **the hard
+parts are the requirements, not the roadmap**. Rendering, simulation, tooling and
+the test suite are all in the same repository, and every one of them has to work
+without a display attached.
+
+<CardGrid>
+  <Card title="Rendering" icon="rocket">
+    Deferred lighting with clustered shadows, strata visibility shading, glint
+    probe GI, Rivet temporal upscaling, toon/NPR, sky atmosphere, volumetric
+    clouds, local fog volumes, lightmaps and an optional ray-tracing path — all
+    behind one RHI with a Vulkan backend, a software rasteriser and a null
+    backend.
+  </Card>
+  <Card title="Simulation" icon="puzzle">
+    An ECS with archetype storage and deferred commands, control-rig animation
+    and IK retargeting, XPBD cloth, Jolt physics, fracture destruction, wheeled
+    vehicles, Recast navigation, behaviour trees and keystone world slots.
+  </Card>
+  <Card title="Pipeline" icon="setting">
+    A deterministic cooker that emits byte-identical assets, a versioned cooked
+    format, texture streaming and upload, localisation, colour management and
+    golden-image comparison.
+  </Card>
+  <Card title="Tooling" icon="laptop">
+    An editor with viewport gizmos, an animation graph editor, a mosaic
+    composition editor, asset import and reload, live coding and an MCP bridge so
+    an agent can build, test and capture without a human in the loop.
+  </Card>
+</CardGrid>
+
+## The shape of the engine
+
+The dependency direction is one-way and shallow:
+
+```
+core → { renderer, physics, navigation, audio, net, animation, mosaic, ai, ... }
+     → scene → game → editor
+```
+
+Everything below `core` is graphics-independent and builds with
+`WHALE_BUILD_GRAPHICS=OFF`. That is not a build flag nobody touches: it is how the
+3,700-case headless suite runs in CI on a machine with no GPU and no display.
+
+<Tabs>
+  <TabItem label="Build and test">
+    ```bash
+    cmake --preset windows-x64-release
+    cmake --build build/windows-x64-release --parallel
+    ctest --test-dir build/windows-x64-release
+    ```
+
+    The suite is load-independent: wall-clock metrics live behind a perf gate
+    that CI leaves off, so a green run means the code behaved.
+  </TabItem>
+  <TabItem label="Run the sample">
+    ```bash
+    build/windows-x64-release/bin/whale_pbr
+    ```
+
+    The PBR sample exercises the full renderer: deferred lighting, shadows,
+    volumetrics, GI probes and temporal upscaling.
+  </TabItem>
+  <TabItem label="Go headless">
+    ```bash
+    build/windows-x64-release/bin/whale_tests --filter headless
+    ```
+
+    Sixteen cases that need no device at all, for machines with no display.
+  </TabItem>
+</Tabs>
+
+## Start reading
+
+<LinkCard
+  title="Getting started"
+  description="Clone, configure, build and run the PBR sample in under ten minutes."
+  href="/whale-website/guides/getting-started/"
+/>
+
+<LinkCard
+  title="Project layout"
+  description="Where every module lives, what it owns and what it must not depend on."
+  href="/whale-website/guides/project-layout/"
+/>
+
+<LinkCard
+  title="Architecture"
+  description="The frame graph, the RHI seam, the renderer's pass order and why each seam exists."
+  href="/whale-website/architecture/"
+/>
+
+<LinkCard
+  title="Your first scene"
+  description="A headless scene, a camera, a draw and a capture."
+  href="/whale-website/guides/first-scene/"
+/>
+
+<LinkCard
+  title="Known gaps and limits"
+  description="What the engine does not do yet, written down plainly."
+  href="/whale-website/known-gaps/"
+/>
+
+<LinkCard
+  title="Testing and CI"
+  description="The default run, the perf gate and what a green ctest actually proves."
+  href="/whale-website/testing/"
+/>
+
+## Licence
+
+The engine code is available under the [MIT licence](/whale-website/license-mit/).
+The documentation in this site is available under
+[CC BY 4.0](/whale-website/license-docs/).

@@ -1,0 +1,25 @@
+{
+  "golden": "build/same-scene/whale-neutral-1280x720.png",
+  "actual": "build/same-scene/godot-neutral-1280x720.png",
+  "width": 1280,
+  "height": 720,
+  "pixel_count": 921600,
+  "metrics": {
+    "mae": 0.345662741,
+    "ssim": 0.766450944,
+    "ghost_pixels": 84123,
+    "ghost_ratio": 0.091279297,
+    "flicker": null
+  },
+  "thresholds": {
+    "mode": "strict",
+    "max_mae": 1.000000000,
+    "min_ssim": 0.000001000,
+    "max_ghost_ratio": 1.000000000,
+    "max_flicker": 0.002000000,
+    "ghost_threshold": 2.000000000,
+    "channel_tolerance": 255,
+    "window_size": 8
+  },
+  "passed": true
+}

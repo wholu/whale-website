@@ -1,0 +1,228 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+/** The four things a reader should be able to say after one screen. */
+const pillars = [
+  {
+    title: 'A real renderer, not a sample',
+    body: 'Deferred lighting, clustered shadows, strata visibility, glint probes, ' +
+      'Rivet temporal upscaling, toon/NPR, sky atmosphere, volumetric clouds, ' +
+      'local fog volumes and ray tracing behind one multi-backend RHI.',
+    icon: 'rocket',
+  },
+  {
+    title: 'Simulation to the metal',
+    body: 'ECS with archetype storage, control-rig animation, XPBD cloth, ' +
+      'Jolt physics, destruction, vehicles, Recast navigation, behaviour trees ' +
+      'and keystone world slots.',
+    icon: 'puzzle',
+  },
+  {
+    title: 'Headless by construction',
+    body: 'Every lane builds with WHALE_BUILD_GRAPHICS=OFF. The test suite is ' +
+      'load-independent, so a green ctest means the code behaved, not that the ' +
+      'machine happened to be idle.',
+    icon: 'approve-check-circle',
+  },
+  {
+    title: 'Portable and reproducible',
+    body: 'C++23, Vulkan plus a software rasteriser and a null backend, ' +
+      'deterministic builds, byte-identical serialised assets and a cook ' +
+      'pipeline that produces the same bytes twice.',
+    icon: 'list-format',
+  },
+];
+
+const numbers = [
+  { value: '16+', label: 'engine modules' },
+  { value: '3', label: 'RHI backends' },
+  { value: '3,700+', label: 'headless tests' },
+  { value: '156', label: 'documented topics' },
+];
+---
+
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">C++23 game engine · source available</p>
+      <h1>Whale</h1>
+      <p class="tagline">
+        A game engine that treats the hard parts as requirements: a real deferred
+        renderer, GPU-driven visibility, full simulation, and a headless lane that
+        proves it all on a machine with no display.
+      </p>
+      <div class="actions">
+        <a class="primary" href="/whale-website/guides/getting-started/">Get started</a>
+        <a class="secondary" href="https://github.com/uskilyx/whale">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="numbers">
+      {numbers.map((item) => (
+        <div class="number">
+          <span class="number-value">{item.value}</span>
+          <span class="number-label">{item.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<div class="pillars">
+  {pillars.map((pillar) => (
+    <article class="pillar">
+      <div class="pillar-icon">
+        <Icon name={pillar.icon} size="1.5rem" />
+      </div>
+      <h3>{pillar.title}</h3>
+      <p>{pillar.body}</p>
+    </article>
+  ))}
+</div>
+
+<style is:inline>
+  /* Scope: the landing page only. Everything is in Slate's slate palette so
+     light and dark modes both look deliberate. */
+  .hero {
+    border-bottom: 1px solid var(--slate-500);
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--slate-300);
+    margin: 0 0 0.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+    line-height: 1.05;
+    margin: 0 0 1rem;
+    border: 0;
+    padding: 0;
+  }
+  .tagline {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    max-width: 34rem;
+    color: var(--slate-200);
+    margin: 0 0 1.75rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999rem;
+    padding: 0.7rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .actions .primary {
+    background: var(--slate-900);
+    color: var(--slate-100);
+    border: 1px solid var(--slate-900);
+  }
+  .actions .primary:hover {
+    background: var(--slate-800);
+  }
+  .actions .secondary {
+    border: 1px solid var(--slate-500);
+    color: var(--slate-200);
+  }
+  .actions .secondary:hover {
+    border-color: var(--slate-400);
+    color: var(--slate-100);
+  }
+  :root[data-theme='light'] .actions .primary {
+    background: var(--slate-900);
+    color: #fff;
+  }
+  :root[data-theme='light'] .actions .secondary {
+    color: var(--slate-700);
+  }
+  :root[data-theme='light'] .tagline,
+  :root[data-theme='light'] .eyebrow,
+  :root[data-theme='light'] .number-label {
+    color: var(--slate-500);
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--slate-500);
+    border: 1px solid var(--slate-500);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .number {
+    background: var(--slate-999);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  .number-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--slate-100);
+  }
+  .number-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--slate-300);
+    margin-top: 0.25rem;
+  }
+  :root[data-theme='light'] .number-value {
+    color: var(--slate-900);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem;
+  }
+  .pillar {
+    border: 1px solid var(--slate-500);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    background: var(--slate-999);
+  }
+  .pillar-icon {
+    color: var(--slate-300);
+    margin-bottom: 0.75rem;
+  }
+  .pillar h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    border: 0;
+    padding: 0;
+  }
+  .pillar p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--slate-300);
+  }
+  :root[data-theme='light'] .pillar p,
+  :root[data-theme='light'] .pillar-icon {
+    color: var(--slate-500);
+  }
+
+  @media (max-width: 50rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
